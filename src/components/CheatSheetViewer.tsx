@@ -72,7 +72,7 @@ ${customCode}
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6" id="cheat-sheet-root">
       {/* Sidebar Selectors */}
       <div className="lg:col-span-1 flex flex-col gap-1.5 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 rounded-xl shadow-xs">
-        <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider mb-2 px-2">Cheat Sheets</p>
+        <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2 px-2">Cheat Sheets</p>
         {cheatSheetsData.map((sheet) => (
           <button
             key={sheet.id}
@@ -80,7 +80,7 @@ ${customCode}
               setActiveSheetId(sheet.id);
               setCompiledPrompt(""); // Clear customizer compiled prompt when changing sheets
             }}
-            className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between transition ${
+            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center justify-between transition ${
               activeSheetId === sheet.id
                 ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border-l-2 border-indigo-600"
                 : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800"
@@ -94,13 +94,13 @@ ${customCode}
         ))}
 
         <div className="border-t border-zinc-100 dark:border-zinc-800 my-2 pt-2" />
-        <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider mb-2 px-2">Interactive Tools</p>
+        <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2 px-2">Interactive Tools</p>
         <button
           onClick={() => {
             setActiveSheetId("prompt-builder");
             handleCompilePrompt();
           }}
-          className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition ${
+          className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition ${
             activeSheetId === "prompt-builder"
               ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border-l-2 border-indigo-600"
               : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800"
@@ -117,11 +117,11 @@ ${customCode}
           <div>
             <h3 className="text-lg font-bold text-zinc-950 dark:text-white flex items-center justify-between">
               {activeSheet.title}
-              <span className="text-[10px] px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 rounded-full font-bold uppercase">
+              <span className="text-xs px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 rounded-full font-bold uppercase">
                 {activeSheet.category}
               </span>
             </h3>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Quick-reference reference keys and instructions compiled for students.</p>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Quick-reference reference keys and instructions compiled for students.</p>
 
             {/* List Table */}
             <div className="mt-6 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-white dark:bg-zinc-950">
@@ -136,12 +136,12 @@ ${customCode}
                 </thead>
                 <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
                   {activeSheet.items.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/30 text-xs text-zinc-800 dark:text-zinc-200">
-                      <td className="px-4 py-3 font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">
+                    <tr key={idx} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/30 text-sm text-zinc-800 dark:text-zinc-200">
+                      <td className="px-4 py-3 font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">
                         {item.key}
                       </td>
                       <td className="px-4 py-3 font-semibold">{item.value}</td>
-                      <td className="px-4 py-3 text-zinc-500 dark:text-zinc-400 leading-relaxed text-[11px]">
+                      <td className="px-4 py-3 text-zinc-500 dark:text-zinc-400 leading-relaxed text-sm">
                         {item.description}
                       </td>
                       <td className="px-4 py-3 text-center">
@@ -169,17 +169,17 @@ ${customCode}
               <Sparkles className="text-indigo-600" size={18} />
               AI Prompt Customizer & Boilerplate Generator
             </h3>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Configure your role preferences and custom code, then compile a highly optimized prompt to feed into Cursor, Claude, ChatGPT, or Gemini.</p>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Configure your role preferences and custom code, then compile a highly optimized prompt to feed into Cursor, Claude, ChatGPT, or Gemini.</p>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Left Configuration Panel */}
               <div className="md:col-span-1 space-y-4 border-r border-zinc-100 dark:border-zinc-800 pr-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">AI Task Template</label>
+                  <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">AI Task Template</label>
                   <select
                     value={selectedTemplateIndex}
                     onChange={(e) => setSelectedTemplateIndex(Number(e.target.value))}
-                    className="w-full text-xs border rounded-lg px-3 py-2 bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200"
+                    className="w-full text-sm border rounded-lg px-3 py-2 bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200"
                   >
                     {SYSTEM_INSTRUCTION_TEMPLATES.map((tpl, i) => (
                       <option key={i} value={i}>
@@ -190,13 +190,13 @@ ${customCode}
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Target Language</label>
+                  <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Target Language</label>
                   <div className="flex gap-2">
                     {["TypeScript", "JavaScript", "HTML5"].map((lang) => (
                       <button
                         key={lang}
                         onClick={() => setSelectedLanguage(lang)}
-                        className={`flex-1 py-1.5 rounded-lg text-[10px] font-bold transition border ${
+                        className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition border ${
                           selectedLanguage === lang
                             ? "bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 border-indigo-600"
                             : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400"
@@ -209,13 +209,13 @@ ${customCode}
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Styling Framework</label>
+                  <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Styling Framework</label>
                   <div className="flex gap-2">
                     {["Tailwind CSS", "Pure CSS", "CSS Modules"].map((style) => (
                       <button
                         key={style}
                         onClick={() => setSelectedStyling(style)}
-                        className={`flex-1 py-1.5 rounded-lg text-[10px] font-bold transition border ${
+                        className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition border ${
                           selectedStyling === style
                             ? "bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 border-indigo-600"
                             : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400"
@@ -238,19 +238,19 @@ ${customCode}
               {/* Code input and output */}
               <div className="md:col-span-2 space-y-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Your Code Snippet</label>
+                  <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Your Code Snippet</label>
                   <textarea
                     value={customCode}
                     onChange={(e) => setCustomCode(e.target.value)}
                     placeholder="Paste your source files here..."
-                    className="w-full h-[120px] p-3 font-mono text-[10px] bg-zinc-950 text-emerald-400 rounded-xl outline-none border-none resize-none"
+                    className="w-full h-[120px] p-3 font-mono text-xs bg-zinc-950 text-emerald-400 rounded-xl outline-none border-none resize-none"
                     spellCheck="false"
                   />
                 </div>
 
                 {compiledPrompt && (
                   <div className="flex flex-col border border-zinc-200 dark:border-zinc-800 rounded-xl bg-zinc-50 dark:bg-zinc-950 overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-2 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-[10px] font-bold text-zinc-600 dark:text-zinc-400">
+                    <div className="flex items-center justify-between px-4 py-2 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-600 dark:text-zinc-400">
                       <span>Compiled High-Performance Prompt</span>
                       <button
                         onClick={handleCopyPrompt}
@@ -260,7 +260,7 @@ ${customCode}
                         {copiedPrompt ? "Prompt Copied" : "Copy Prompt"}
                       </button>
                     </div>
-                    <pre className="p-4 font-sans text-[11px] leading-relaxed max-h-[160px] overflow-y-auto scrollbar-thin text-zinc-700 dark:text-zinc-300 select-all whitespace-pre-wrap">
+                    <pre className="p-4 font-sans text-sm leading-relaxed max-h-[160px] overflow-y-auto scrollbar-thin text-zinc-700 dark:text-zinc-300 select-all whitespace-pre-wrap">
                       {compiledPrompt}
                     </pre>
                   </div>

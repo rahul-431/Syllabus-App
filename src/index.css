@@ -7,6 +7,44 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+/*
+ * Type scale (16px root) — aligned with common product UI conventions:
+ * overline/caption 12px | UI/nav 14px | body 16px | section 18px | page 24px+
+ */
+@layer components {
+  .type-overline {
+    @apply text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400;
+  }
+
+  .type-caption {
+    @apply text-xs leading-normal text-zinc-500 dark:text-zinc-400;
+  }
+
+  .type-ui {
+    @apply text-sm leading-snug;
+  }
+
+  .type-body {
+    @apply text-base leading-relaxed;
+  }
+
+  .type-body-secondary {
+    @apply text-sm leading-relaxed text-zinc-600 dark:text-zinc-400;
+  }
+
+  .type-heading-card {
+    @apply text-base font-semibold text-zinc-900 dark:text-white;
+  }
+
+  .type-heading-section {
+    @apply text-lg font-bold text-zinc-900 dark:text-white;
+  }
+
+  .type-heading-page {
+    @apply text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white;
+  }
+}
+
 /* Thin scrollbars — app-wide utility */
 .scrollbar-thin {
   scrollbar-width: thin;

@@ -19,6 +19,11 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { parseApiResponse } from "../lib/api";
+import {
+  loadTutorMessages,
+  saveTutorMessages,
+  clearTutorSession,
+} from "../lib/tutorSession";
 
 interface Message {
   role: "user" | "assistant";
@@ -93,7 +98,7 @@ function formatCodeOnly(text: string) {
       return (
         <code
           key={`c-${cIdx}`}
-          className="px-1.5 py-0.5 mx-0.5 font-mono text-[10.5px] font-bold bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/40 text-indigo-700 dark:text-indigo-400 rounded-md shadow-2xs"
+          className="px-1.5 py-0.5 mx-0.5 font-mono text-xs font-bold bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/40 text-indigo-700 dark:text-indigo-400 rounded-md shadow-2xs"
         >
           {code}
         </code>
@@ -117,9 +122,9 @@ function renderMessageContent(content: string, isUser: boolean = false) {
       return (
         <div
           key={index}
-          className="my-3 border border-zinc-200 dark:border-zinc-800/80 rounded-xl overflow-hidden bg-zinc-950 font-mono shadow-md text-[11px] leading-relaxed"
+          className="my-3 border border-zinc-200 dark:border-zinc-800/80 rounded-xl overflow-hidden bg-zinc-950 font-mono shadow-md text-sm leading-relaxed"
         >
-          <div className="flex items-center justify-between px-4 py-2 bg-zinc-900 border-b border-zinc-800/60 text-[10px] text-zinc-400 font-bold uppercase tracking-wider">
+          <div className="flex items-center justify-between px-4 py-2 bg-zinc-900 border-b border-zinc-800/60 text-xs text-zinc-400 font-bold uppercase tracking-wider">
             <span>{language}</span>
             <button
               onClick={() => navigator.clipboard.writeText(code)}
@@ -180,7 +185,7 @@ function renderMessageContent(content: string, isUser: boolean = false) {
             return (
               <div
                 key={lIdx}
-                className={`flex items-start gap-2 pl-3 py-0.5 text-xs sm:text-sm font-medium ${isUser ? "text-white/95" : "text-zinc-700 dark:text-zinc-300"}`}
+                className={`flex items-start gap-2 pl-3 py-0.5 text-sm font-medium ${isUser ? "text-white/95" : "text-zinc-700 dark:text-zinc-300"}`}
               >
                 <span className={`font-bold mt-1 ${isUser ? "text-white/80" : "text-indigo-500"}`}>•</span>
                 <span className="flex-1">{formatInlineMarkdown(listMatch[1])}</span>
@@ -193,10 +198,10 @@ function renderMessageContent(content: string, isUser: boolean = false) {
             return (
               <div
                 key={lIdx}
-                className={`flex items-start gap-2 pl-3 py-0.5 text-xs sm:text-sm font-medium ${isUser ? "text-white/95" : "text-zinc-700 dark:text-zinc-300"}`}
+                className={`flex items-start gap-2 pl-3 py-0.5 text-sm font-medium ${isUser ? "text-white/95" : "text-zinc-700 dark:text-zinc-300"}`}
               >
                 <span
-                  className={`font-bold font-mono text-[11px] mt-0.5 ${isUser ? "text-white/80" : "text-indigo-500"}`}
+                  className={`font-bold font-mono text-sm mt-0.5 ${isUser ? "text-white/80" : "text-indigo-500"}`}
                 >
                   {numberedMatch[1]}
                 </span>
@@ -208,7 +213,7 @@ function renderMessageContent(content: string, isUser: boolean = false) {
           return (
             <p
               key={lIdx}
-              className={`text-xs sm:text-sm leading-relaxed font-medium ${isUser ? "text-white" : "text-zinc-700 dark:text-zinc-300"}`}
+              className={`text-sm leading-relaxed font-medium ${isUser ? "text-white" : "text-zinc-700 dark:text-zinc-300"}`}
             >
               {formatInlineMarkdown(line)}
             </p>
@@ -220,7 +225,9 @@ function renderMessageContent(content: string, isUser: boolean = false) {
 }
 
 export default function AITutor() {
-  const [messages, setMessages] = useState<Message[]>([WELCOME_MESSAGE]);
+  const [messages, setMessages] = useState<Message[]>(() =>
+    loadTutorMessages([WELCOME_MESSAGE])
+  );
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -250,6 +257,10 @@ export default function AITutor() {
     isNearBottomRef.current = nearBottom;
     setShowJumpFab(!nearBottom);
   }, [checkIfNearBottom]);
+
+  useEffect(() => {
+    saveTutorMessages(messages);
+  }, [messages]);
 
   useEffect(() => {
     if (isNearBottomRef.current) {
@@ -336,6 +347,7 @@ export default function AITutor() {
   };
 
   const handleClearChat = () => {
+    clearTutorSession();
     setMessages([WELCOME_MESSAGE]);
     setError(null);
     setInputValue("");
@@ -358,7 +370,7 @@ export default function AITutor() {
 
   return (
     <div
-      className="flex flex-col min-h-0 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 h-[clamp(420px,calc(100dvh-14rem),720px)] shadow-sm"
+      className="flex flex-col min-h-0 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 h-[clamp(650px,calc(100dvh-12rem),1200px)] shadow-sm"
       id="ai-tutor-chat"
     >
       {/* Header */}
@@ -368,8 +380,8 @@ export default function AITutor() {
             <GraduationCap size={18} />
           </div>
           <div className="min-w-0">
-            <h4 className="text-sm font-bold text-zinc-900 dark:text-white truncate">Live AI Bootcamp Tutor</h4>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">POWERED BY GEMINI</p>
+            <h4 className="text-base font-bold text-zinc-900 dark:text-white truncate">Live AI Bootcamp Tutor</h4>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 font-mono">POWERED BY GEMINI</p>
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -383,7 +395,7 @@ export default function AITutor() {
               <Trash2 size={16} />
             </button>
           )}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/20 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 rounded-full border border-emerald-100 dark:border-emerald-900/30">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/20 text-xs font-bold text-emerald-700 dark:text-emerald-400 rounded-full border border-emerald-100 dark:border-emerald-900/30">
             <Sparkles size={10} />
             ONLINE
           </div>
@@ -422,7 +434,7 @@ export default function AITutor() {
                 </div>
 
                 <div className={`flex flex-col min-w-0 ${m.role === "user" ? "items-end" : "items-start"}`}>
-                  <span className="text-[10px] text-zinc-400 font-medium mb-1 px-1">
+                  <span className="text-sm text-zinc-400 font-medium mb-1 px-1">
                     {m.role === "user" ? "You" : "AI Bootcamp Tutor"}
                   </span>
                   <div
@@ -467,12 +479,12 @@ export default function AITutor() {
                 <Bot size={14} />
               </div>
               <div className="flex flex-col items-start">
-                <span className="text-[10px] text-zinc-400 font-medium mb-1 px-1">AI Bootcamp Tutor</span>
+                <span className="text-sm text-zinc-400 font-medium mb-1 px-1">AI Bootcamp Tutor</span>
                 <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 border-l-[3px] border-l-indigo-500 p-4 rounded-2xl rounded-bl-md shadow-xs flex items-center gap-2.5">
                   <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce [animation-delay:-0.3s]" />
                   <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce [animation-delay:-0.15s]" />
                   <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce" />
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium ml-1">Thinking...</span>
+                  <span className="text-sm text-zinc-500 dark:text-zinc-400 font-medium ml-1">Thinking...</span>
                 </div>
               </div>
             </motion.div>
@@ -504,7 +516,7 @@ export default function AITutor() {
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.15 }}
               onClick={() => scrollToBottom()}
-              className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-semibold rounded-full shadow-lg hover:bg-zinc-50 dark:hover:bg-zinc-700 transition cursor-pointer z-10"
+              className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 flex items-center gap-1.5 px-3 py-2 min-h-[44px] bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 text-sm font-semibold rounded-full shadow-lg hover:bg-zinc-50 dark:hover:bg-zinc-700 transition cursor-pointer z-10"
               aria-label="Jump to latest messages"
             >
               <ArrowDown size={14} />
@@ -517,7 +529,7 @@ export default function AITutor() {
       {/* Suggested Prompts on Load */}
       {messages.length === 1 && (
         <div className="px-4 sm:px-6 py-3 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 shrink-0">
-          <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+          <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2 flex items-center gap-1">
             <Terminal size={10} />
             Suggested Technical Inquiries
           </p>
@@ -529,7 +541,7 @@ export default function AITutor() {
                   key={idx}
                   onClick={() => handleSend(p.prompt)}
                   disabled={isLoading}
-                  className="flex items-center gap-2 px-3 py-2 min-h-[44px] bg-white dark:bg-zinc-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 rounded-xl text-xs font-medium transition cursor-pointer disabled:opacity-50 shrink-0 whitespace-nowrap"
+                  className="flex items-center gap-2 px-3 py-2 min-h-[44px] bg-white dark:bg-zinc-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 rounded-xl text-sm font-medium transition cursor-pointer disabled:opacity-50 shrink-0 whitespace-nowrap"
                 >
                   <Icon size={14} className="text-indigo-500 shrink-0" />
                   {p.label}
@@ -550,7 +562,7 @@ export default function AITutor() {
           placeholder="Ask about CSS Grid, Closures, React hooks… (Enter to send)"
           disabled={isLoading}
           rows={1}
-          className="flex-1 px-4 py-2.5 text-sm border border-zinc-200 dark:border-zinc-800 rounded-xl bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-1 focus:ring-indigo-500 text-zinc-900 dark:text-white resize-none max-h-32 overflow-y-auto scrollbar-thin leading-relaxed"
+          className="flex-1 px-4 py-2.5 text-base border border-zinc-200 dark:border-zinc-800 rounded-xl bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-1 focus:ring-indigo-500 text-zinc-900 dark:text-white resize-none max-h-32 overflow-y-auto scrollbar-thin leading-relaxed"
           id="chat-input-field"
           aria-label="Message input"
         />

@@ -174,7 +174,7 @@ function formatMarkdownText(text: string) {
       return (
         <code
           key={index}
-          className="px-1.5 py-0.5 mx-0.5 font-mono text-[10.5px] font-bold bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/40 text-indigo-700 dark:text-indigo-400 rounded-md shadow-2xs"
+          className="px-1.5 py-0.5 mx-0.5 font-mono text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/40 text-indigo-700 dark:text-indigo-400 rounded-md shadow-2xs"
         >
           {code}
         </code>
@@ -253,7 +253,7 @@ export default function InteractiveTheorySection({
           <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
           {sectionTitle}
         </h4>
-        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-wrap">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-wrap">
           {formatMarkdownText(content)}
         </p>
       </div>
@@ -278,7 +278,7 @@ export default function InteractiveTheorySection({
                 setPracticeMode(!practiceMode);
                 if (!practiceMode) handleHideAll();
               }}
-              className={`px-2.5 py-1 text-[10px] font-bold rounded-lg flex items-center gap-1.5 transition cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-bold rounded-lg flex items-center gap-1.5 transition cursor-pointer ${
                 practiceMode
                   ? "bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-900/30 shadow-xs"
                   : "bg-zinc-100 dark:bg-zinc-800/60 hover:bg-zinc-250 text-zinc-600 dark:text-zinc-300 border border-transparent"
@@ -294,7 +294,7 @@ export default function InteractiveTheorySection({
           <div className="bg-zinc-100 dark:bg-zinc-800 p-0.5 rounded-lg flex border border-zinc-200/50 dark:border-zinc-700/40">
             <button
               onClick={() => setViewMode("cards")}
-              className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition cursor-pointer ${
+              className={`px-2 py-0.5 text-xs font-bold rounded-md transition cursor-pointer ${
                 viewMode === "cards"
                   ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
                   : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
@@ -304,7 +304,7 @@ export default function InteractiveTheorySection({
             </button>
             <button
               onClick={() => setViewMode("article")}
-              className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition cursor-pointer ${
+              className={`px-2 py-0.5 text-xs font-bold rounded-md transition cursor-pointer ${
                 viewMode === "article"
                   ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
                   : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
@@ -318,7 +318,7 @@ export default function InteractiveTheorySection({
 
       {/* Intro Text Block */}
       {introText && (
-        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
           {formatMarkdownText(introText)}
         </p>
       )}
@@ -326,7 +326,7 @@ export default function InteractiveTheorySection({
       {/* Mastery Progress tracker bar */}
       <div className="bg-zinc-50 dark:bg-zinc-950/20 rounded-xl p-3 border border-zinc-150 dark:border-zinc-850 flex items-center justify-between gap-4">
         <div className="flex-1">
-          <div className="flex items-center justify-between text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">
+          <div className="flex items-center justify-between text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">
             <span className="flex items-center gap-1">
               <Bookmark size={11} className="text-indigo-500" />
               Syllabus Core Concepts Mastery
@@ -356,7 +356,7 @@ export default function InteractiveTheorySection({
               initial={{ scale: 0, rotate: -30 }}
               animate={{ scale: 1, rotate: 0 }}
               exit={{ scale: 0 }}
-              className="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/40 rounded-lg flex items-center gap-1 text-[10px] font-bold shadow-xs flex-shrink-0"
+              className="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/40 rounded-lg flex items-center gap-1 text-xs font-bold shadow-xs flex-shrink-0"
             >
               <Trophy size={11} className="text-amber-500 animate-bounce" />
               100% Core Mastery
@@ -377,7 +377,7 @@ export default function InteractiveTheorySection({
           >
             {/* Quick Practice Mode Options */}
             {practiceMode && (
-              <div className="md:col-span-2 bg-amber-500/5 border border-amber-500/10 dark:border-amber-500/20 p-2.5 rounded-xl flex items-center justify-between gap-3 text-[11px] text-amber-700 dark:text-amber-400 font-semibold mb-1">
+              <div className="md:col-span-2 bg-amber-500/5 border border-amber-500/10 dark:border-amber-500/20 p-2.5 rounded-xl flex items-center justify-between gap-3 text-sm text-amber-700 dark:text-amber-400 font-semibold mb-1">
                 <span className="flex items-center gap-1.5">
                   <Info size={13} className="text-amber-500" />
                   Active Recall: Cards are hidden! Click individual cards to test yourself and reveal meanings.
@@ -427,7 +427,7 @@ export default function InteractiveTheorySection({
                         <div className="p-1.5 bg-zinc-50 dark:bg-zinc-950 rounded-lg border border-zinc-150 dark:border-zinc-850 group-hover:bg-indigo-50/20 dark:group-hover:bg-indigo-950/25 group-hover:border-indigo-150 dark:group-hover:border-indigo-900 transition">
                           {getConceptIcon(concept.term)}
                         </div>
-                        <h5 className="text-[12px] sm:text-xs font-bold text-zinc-900 dark:text-white leading-tight">
+                        <h5 className="text-sm sm:text-xs font-bold text-zinc-900 dark:text-white leading-tight">
                           {concept.term}
                         </h5>
                       </div>
@@ -449,16 +449,16 @@ export default function InteractiveTheorySection({
                     {/* Card Body (With active recall toggling support) */}
                     <div className="pt-1">
                       {isRevealed ? (
-                        <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium transition duration-300">
+                        <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium transition duration-300">
                           {formatMarkdownText(concept.description)}
                         </p>
                       ) : (
                         <div className="py-4 px-2 rounded-lg bg-amber-500/2 dark:bg-amber-500/1 border border-dashed border-amber-300/40 dark:border-amber-900/30 flex flex-col items-center justify-center text-center gap-1.5 transition duration-300">
                           <HelpCircle size={14} className="text-amber-500 animate-pulse" />
-                          <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">
+                          <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
                             Active Recall Active
                           </span>
-                          <span className="text-[9px] text-zinc-400 font-semibold uppercase tracking-wider">
+                          <span className="text-sm text-zinc-400 font-semibold uppercase tracking-wider">
                             Click card to reveal
                           </span>
                         </div>
@@ -467,7 +467,7 @@ export default function InteractiveTheorySection({
                   </div>
 
                   {/* Card bottom footer detail */}
-                  <div className="flex items-center justify-between text-[9px] text-zinc-400 dark:text-zinc-500 font-bold uppercase tracking-wider mt-1.5">
+                  <div className="flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500 font-bold uppercase tracking-wider mt-1.5">
                     <span className="font-mono">Concept #{cIdx + 1}</span>
                     {practiceMode && isRevealed && (
                       <span className="text-amber-600 dark:text-amber-400 flex items-center gap-0.5">
@@ -510,7 +510,7 @@ export default function InteractiveTheorySection({
 
                     <div className="space-y-1.5 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-150 dark:bg-zinc-900 rounded text-zinc-500">
+                        <span className="text-sm font-mono px-1.5 py-0.5 bg-zinc-150 dark:bg-zinc-900 rounded text-zinc-500">
                           {cIdx + 1}
                         </span>
                         <h5 className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
@@ -522,7 +522,7 @@ export default function InteractiveTheorySection({
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-wrap font-medium">
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-wrap font-medium">
                         {formatMarkdownText(concept.description)}
                       </p>
                     </div>
@@ -536,7 +536,7 @@ export default function InteractiveTheorySection({
 
       {/* Outro text block */}
       {outroText && (
-        <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed italic font-medium">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed italic font-medium">
           {formatMarkdownText(outroText)}
         </p>
       )}

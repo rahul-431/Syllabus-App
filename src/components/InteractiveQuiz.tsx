@@ -94,12 +94,12 @@ export default function InteractiveQuiz({ questions, weekNumber }: InteractiveQu
           <span className="px-2 py-0.5 text-xs font-bold bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded">
             Week {weekNumber} Quiz
           </span>
-          <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
+          <span className="text-sm text-zinc-500 dark:text-zinc-400 font-medium">
             Question {currentQuestionIdx + 1} of {questions.length}
           </span>
         </div>
         {savedScores[weekNumber] !== undefined && (
-          <div className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+          <div className="text-sm text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
             <Award size={12} />
             Best Score: {savedScores[weekNumber]}%
           </div>
@@ -162,7 +162,7 @@ export default function InteractiveQuiz({ questions, weekNumber }: InteractiveQu
 
           {/* Explanation Box */}
           {isAnswered && (
-            <div className="mt-6 p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-150 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400">
+            <div className="mt-6 p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-150 dark:border-zinc-800 text-sm text-zinc-600 dark:text-zinc-400">
               <p className="font-bold text-zinc-800 dark:text-zinc-300 mb-1">
                 {selectedOption === currentQuestion.correctAnswer ? "🎉 Correct!" : "❌ Incorrect"}
               </p>
@@ -200,7 +200,7 @@ export default function InteractiveQuiz({ questions, weekNumber }: InteractiveQu
             <strong>{questions.length}</strong> ({Math.round((score / questions.length) * 100)}%)
           </p>
 
-          <div className="mt-6 p-4 rounded-xl border max-w-sm mx-auto bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500">
+          <div className="mt-6 p-4 rounded-xl border max-w-sm mx-auto bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 text-sm text-zinc-500">
             {score === questions.length ? (
               <p className="font-semibold text-emerald-600 dark:text-emerald-400">Perfect Score! You are standard-ready for this week's technical reviews!</p>
             ) : score >= questions.length * 0.7 ? (

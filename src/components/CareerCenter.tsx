@@ -48,7 +48,7 @@ function formatCodeOnly(text: string) {
       return (
         <code
           key={`c-${cIdx}`}
-          className="px-1.5 py-0.5 mx-0.5 font-mono text-[10.5px] font-bold bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/40 text-indigo-700 dark:text-indigo-400 rounded-md shadow-2xs"
+          className="px-1.5 py-0.5 mx-0.5 font-mono text-xs font-bold bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/40 text-indigo-700 dark:text-indigo-400 rounded-md shadow-2xs"
         >
           {code}
         </code>
@@ -95,7 +95,7 @@ function renderFeedbackMarkdown(content: string) {
     const listMatch = trimmed.match(/^[-*]\s+(.*)/);
     if (listMatch) {
       return (
-        <div key={lIdx} className="flex items-start gap-2 pl-3 py-1 text-xs text-zinc-700 dark:text-zinc-300 font-medium">
+        <div key={lIdx} className="flex items-start gap-2 pl-3 py-1 text-sm text-zinc-700 dark:text-zinc-300 font-medium">
           <span className="text-indigo-500 font-bold mt-1">•</span>
           <span className="flex-1">{formatInlineMarkdown(listMatch[1])}</span>
         </div>
@@ -105,15 +105,15 @@ function renderFeedbackMarkdown(content: string) {
     const numberedMatch = trimmed.match(/^(\d+\.)\s+(.*)/);
     if (numberedMatch) {
       return (
-        <div key={lIdx} className="flex items-start gap-2 pl-3 py-1 text-xs text-zinc-700 dark:text-zinc-300 font-medium">
-          <span className="text-indigo-500 font-bold font-mono text-[11px] mt-0.5">{numberedMatch[1]}</span>
+        <div key={lIdx} className="flex items-start gap-2 pl-3 py-1 text-sm text-zinc-700 dark:text-zinc-300 font-medium">
+          <span className="text-indigo-500 font-bold font-mono text-sm mt-0.5">{numberedMatch[1]}</span>
           <span className="flex-1">{formatInlineMarkdown(numberedMatch[2])}</span>
         </div>
       );
     }
 
     return (
-      <p key={lIdx} className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
+      <p key={lIdx} className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
         {formatInlineMarkdown(line)}
       </p>
     );
@@ -272,12 +272,12 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6" id="career-center-parent">
       {/* Sidebar Navigation */}
       <div className="lg:col-span-1 flex flex-col gap-1.5 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 rounded-2xl shadow-xs">
-        <p className="text-[10px] font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mb-3 px-2">
+        <p className="text-xs font-extrabold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mb-3 px-2">
           Career Development Hub
         </p>
         <button
           onClick={() => setActiveTab("resume")}
-          className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition group cursor-pointer ${
+          className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between transition group cursor-pointer ${
             activeTab === "resume"
               ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 shadow-3xs border border-indigo-100 dark:border-indigo-900/30"
               : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-transparent"
@@ -292,7 +292,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
 
         <button
           onClick={() => setActiveTab("github")}
-          className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition group cursor-pointer ${
+          className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between transition group cursor-pointer ${
             activeTab === "github"
               ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 shadow-3xs border border-indigo-100 dark:border-indigo-900/30"
               : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-transparent"
@@ -307,7 +307,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
 
         <button
           onClick={() => setActiveTab("linkedin")}
-          className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition group cursor-pointer ${
+          className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between transition group cursor-pointer ${
             activeTab === "linkedin"
               ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 shadow-3xs border border-indigo-100 dark:border-indigo-900/30"
               : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-transparent"
@@ -322,7 +322,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
 
         <button
           onClick={() => setActiveTab("flashcards")}
-          className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition group cursor-pointer ${
+          className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between transition group cursor-pointer ${
             activeTab === "flashcards"
               ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 shadow-3xs border border-indigo-100 dark:border-indigo-900/30"
               : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-transparent"
@@ -339,7 +339,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
 
         <button
           onClick={() => setActiveTab("matcher")}
-          className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition group cursor-pointer ${
+          className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between transition group cursor-pointer ${
             activeTab === "matcher"
               ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 shadow-3xs border border-indigo-100 dark:border-indigo-900/30"
               : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-transparent"
@@ -372,14 +372,14 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                   </div>
                   {careerGuides.resume.title}
                 </h3>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed font-medium">
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed font-medium">
                   {careerGuides.resume.subtitle}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <div className="space-y-4">
-                  <p className="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5">
+                  <p className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5">
                     <User size={13} />
                     Core Resume Standards
                   </p>
@@ -387,7 +387,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                     {careerGuides.resume.bullets.map((b, i) => (
                       <li
                         key={i}
-                        className="text-xs text-zinc-600 dark:text-zinc-400 pl-5 relative leading-relaxed font-medium"
+                        className="text-sm text-zinc-600 dark:text-zinc-400 pl-5 relative leading-relaxed font-medium"
                       >
                         <span className="absolute left-0 top-1.5 w-2 h-2 rounded-full border border-indigo-400/40 bg-indigo-50 dark:bg-indigo-950/60" />
                         {formatInlineMarkdown(b)}
@@ -402,7 +402,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                     <span className="text-zinc-700 dark:text-zinc-300">ATS Blueprint Template</span>
                     <button
                       onClick={() => handleCopy(careerGuides.resume.template || "")}
-                      className="flex items-center gap-1.5 text-indigo-600 hover:text-indigo-850 font-bold transition text-[11px] cursor-pointer"
+                      className="flex items-center gap-1.5 text-indigo-600 hover:text-indigo-850 font-bold transition text-sm cursor-pointer"
                     >
                       {copied ? (
                         <>
@@ -417,7 +417,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                       )}
                     </button>
                   </div>
-                  <pre className="p-4 font-mono text-[10px] leading-relaxed h-[240px] overflow-y-auto text-zinc-600 dark:text-zinc-400 select-all scrollbar-thin">
+                  <pre className="p-4 font-mono text-sm leading-relaxed h-[240px] overflow-y-auto text-zinc-600 dark:text-zinc-400 select-all scrollbar-thin">
                     {careerGuides.resume.template}
                   </pre>
                 </div>
@@ -441,13 +441,13 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                   </div>
                   {careerGuides.github.title}
                 </h3>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed font-medium">
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed font-medium">
                   {careerGuides.github.subtitle}
                 </p>
               </div>
 
               <div className="space-y-3">
-                <p className="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5">
+                <p className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5">
                   <Activity size={13} />
                   Optimization Checklist
                 </p>
@@ -460,7 +460,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                       <span className="flex-shrink-0 w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-bold flex items-center justify-center text-xs border border-indigo-100/30 dark:border-indigo-900/20">
                         {i + 1}
                       </span>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium pt-0.5">
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium pt-0.5">
                         {formatInlineMarkdown(b)}
                       </p>
                     </div>
@@ -486,13 +486,13 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                   </div>
                   {careerGuides.linkedin.title}
                 </h3>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed font-medium">
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed font-medium">
                   {careerGuides.linkedin.subtitle}
                 </p>
               </div>
 
               <div className="space-y-3">
-                <p className="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5">
+                <p className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5">
                   <Briefcase size={13} />
                   Professional Profile Standards
                 </p>
@@ -505,7 +505,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                       <span className="flex-shrink-0 w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-bold flex items-center justify-center text-xs border border-indigo-100/30 dark:border-indigo-900/20">
                         {i + 1}
                       </span>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium pt-0.5">
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium pt-0.5">
                         {formatInlineMarkdown(b)}
                       </p>
                     </div>
@@ -531,7 +531,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                   </div>
                   Bootcamp Technical Flashcards
                 </h3>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 font-medium leading-relaxed">
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 font-medium leading-relaxed">
                   Interactive developer review platform. Click on the cards below to perform active study reviews.
                 </p>
               </div>
@@ -555,20 +555,20 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                     style={{ backfaceVisibility: "hidden" }}
                   >
                     <div className="flex items-center justify-between w-full">
-                      <span className={`px-2 py-0.5 text-[9px] font-extrabold rounded-md border tracking-wider uppercase ${getCategoryColor(technicalFlashcards[cardIndex].category)}`}>
+                      <span className={`px-2 py-0.5 text-xs font-extrabold rounded-md border tracking-wider uppercase ${getCategoryColor(technicalFlashcards[cardIndex].category)}`}>
                         {technicalFlashcards[cardIndex].category}
                       </span>
-                      <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-extrabold uppercase tracking-widest flex items-center gap-1.5">
+                      <span className="text-xs text-indigo-600 dark:text-indigo-400 font-extrabold uppercase tracking-widest flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-pulse" />
                         Front
                       </span>
                     </div>
 
-                    <p className="text-sm sm:text-base font-extrabold text-zinc-900 dark:text-white leading-relaxed max-w-xs">
+                    <p className="text-base font-extrabold text-zinc-900 dark:text-white leading-relaxed max-w-xs">
                       {technicalFlashcards[cardIndex].question}
                     </p>
 
-                    <div className="text-[10px] text-zinc-400 dark:text-zinc-500 font-bold uppercase tracking-wider flex items-center gap-1.5 hover:text-indigo-500 transition duration-300">
+                    <div className="text-xs text-zinc-400 dark:text-zinc-500 font-bold uppercase tracking-wider flex items-center gap-1.5 hover:text-indigo-500 transition duration-300">
                       <RotateCw size={10} className="animate-spin-slow" />
                       Click to flip & reveal answer
                     </div>
@@ -583,22 +583,22 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                     }}
                   >
                     <div className="flex items-center justify-between w-full">
-                      <span className={`px-2 py-0.5 text-[9px] font-extrabold rounded-md border tracking-wider uppercase ${getCategoryColor(technicalFlashcards[cardIndex].category)}`}>
+                      <span className={`px-2 py-0.5 text-xs font-extrabold rounded-md border tracking-wider uppercase ${getCategoryColor(technicalFlashcards[cardIndex].category)}`}>
                         {technicalFlashcards[cardIndex].category}
                       </span>
-                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-extrabold uppercase tracking-widest flex items-center gap-1.5">
+                      <span className="text-sm text-emerald-600 dark:text-emerald-400 font-extrabold uppercase tracking-widest flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
                         Answer
                       </span>
                     </div>
 
                     <div className="overflow-y-auto max-h-[120px] px-2 w-full pr-1 scrollbar-thin">
-                      <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed font-semibold">
+                      <p className="text-base text-zinc-700 dark:text-zinc-300 leading-relaxed font-semibold">
                         {technicalFlashcards[cardIndex].answer}
                       </p>
                     </div>
 
-                    <div className="text-[10px] text-zinc-400 dark:text-zinc-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <div className="text-xs text-zinc-400 dark:text-zinc-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
                       <RotateCw size={10} />
                       Click to flip back
                     </div>
@@ -652,7 +652,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                     </div>
                     AI Resume Matcher & Keyword Optimizer
                   </h3>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed font-medium">
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed font-medium">
                     Analyze how your draft resume lines up against a target job description and pinpoint ATS gaps instantly.
                   </p>
                 </div>
@@ -661,7 +661,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                 <div className="flex items-center gap-2 self-start sm:self-center">
                   <button
                     onClick={handleLoadDemo}
-                    className="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-400 border border-indigo-100/60 dark:border-indigo-900/40 text-[10px] font-extrabold rounded-lg flex items-center gap-1.5 transition cursor-pointer shadow-3xs"
+                    className="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-400 border border-indigo-100/60 dark:border-indigo-900/40 text-xs font-extrabold rounded-lg flex items-center gap-1.5 transition cursor-pointer shadow-3xs"
                     title="Load mock sample credentials to test instantly"
                   >
                     <Sparkles size={11} className="text-indigo-500 animate-pulse" />
@@ -670,7 +670,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                   {(resumeText || jobDescription) && (
                     <button
                       onClick={handleClearDemo}
-                      className="px-2 py-1.5 bg-zinc-50 hover:bg-zinc-150 dark:bg-zinc-900 dark:hover:bg-zinc-850 text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 text-[10px] font-bold rounded-lg border border-zinc-200/50 dark:border-zinc-800 transition cursor-pointer"
+                      className="px-2 py-1.5 bg-zinc-50 hover:bg-zinc-150 dark:bg-zinc-900 dark:hover:bg-zinc-850 text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 text-xs font-bold rounded-lg border border-zinc-200/50 dark:border-zinc-800 transition cursor-pointer"
                     >
                       Clear
                     </button>
@@ -682,10 +682,10 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-extrabold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">
+                    <label className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">
                       Your Resume (Raw Text)
                     </label>
-                    <span className="text-[9px] font-mono text-zinc-400">
+                    <span className="text-sm font-mono text-zinc-400">
                       {resumeText.length} chars
                     </span>
                   </div>
@@ -693,17 +693,17 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                     value={resumeText}
                     onChange={(e) => setResumeText(e.target.value)}
                     placeholder="Paste your resume content here..."
-                    className="w-full h-[180px] p-4 text-xs font-medium border border-zinc-200 dark:border-zinc-800 rounded-2xl bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 resize-none transition"
+                    className="w-full h-[180px] p-4 text-sm font-medium border border-zinc-200 dark:border-zinc-800 rounded-2xl bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 resize-none transition"
                     id="matcher-resume-input"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-extrabold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">
+                    <label className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">
                       Target Job Description
                     </label>
-                    <span className="text-[9px] font-mono text-zinc-400">
+                    <span className="text-sm font-mono text-zinc-400">
                       {jobDescription.length} chars
                     </span>
                   </div>
@@ -711,7 +711,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                     value={jobDescription}
                     onChange={(e) => setJobDescription(e.target.value)}
                     placeholder="Paste target job specification or career posting specifications here..."
-                    className="w-full h-[180px] p-4 text-xs font-medium border border-zinc-200 dark:border-zinc-800 rounded-2xl bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 resize-none transition"
+                    className="w-full h-[180px] p-4 text-sm font-medium border border-zinc-200 dark:border-zinc-800 rounded-2xl bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 resize-none transition"
                     id="matcher-job-input"
                   />
                 </div>
@@ -776,15 +776,15 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                               transition={{ duration: 0.8, ease: "easeOut" }}
                             />
                           </svg>
-                          <span className="text-[10px] font-extrabold font-mono text-zinc-900 dark:text-white mt-0.5">
+                          <span className="text-xs font-extrabold font-mono text-zinc-900 dark:text-white mt-0.5">
                             {matchScore}
                           </span>
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-[9px] font-extrabold text-zinc-400 uppercase tracking-wider leading-none">
+                          <span className="text-xs font-extrabold text-zinc-400 uppercase tracking-wider leading-none">
                             ATS Score
                           </span>
-                          <span className={`text-[10px] font-extrabold leading-tight ${matchScore >= 80 ? "text-emerald-600" : matchScore >= 50 ? "text-amber-600" : "text-rose-600"}`}>
+                          <span className={`text-xs font-extrabold leading-tight ${matchScore >= 80 ? "text-emerald-600" : matchScore >= 50 ? "text-amber-600" : "text-rose-600"}`}>
                             {matchScore >= 80 ? "Excellent Match" : matchScore >= 50 ? "Moderate Match" : "Needs Optimization"}
                           </span>
                         </div>
@@ -793,7 +793,7 @@ Respond in clean, highly readable Markdown with bold headings and structured bul
                   </div>
 
                   {/* Body Content */}
-                  <div className="prose prose-sm dark:prose-invert text-xs text-zinc-700 dark:text-zinc-300 max-h-[350px] overflow-y-auto pr-2 scrollbar-thin space-y-2 font-sans leading-relaxed">
+                  <div className="prose prose-sm dark:prose-invert text-sm text-zinc-700 dark:text-zinc-300 max-h-[350px] overflow-y-auto pr-2 scrollbar-thin space-y-2 font-sans leading-relaxed">
                     {renderFeedbackMarkdown(matchingFeedback)}
                   </div>
                 </div>
